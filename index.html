@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Практическая работа №1 | JavaScript</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/tasks.js"></script>
+    <script defer src="js/interface.js"></script>
+</head>
+<body>
+<header><strong>DESC<span>✳</span></strong><small>WEB DEVELOPMENT / JAVASCRIPT</small></header>
+<main>
+    <h1>Практическая работа <em>№1</em></h1>
+    <nav aria-label="Задания">
+        <button aria-pressed="true">01 Ремонт</button>
+        <button>02 Скорость</button>
+        <button>03 Подтягивания</button>
+        <button>04 Слова</button>
+        <button>05 Пароль</button>
+    </nav>
+    <article>
+        <div>
+            <form id="repair">
+                <h2>Калькулятор ремонта</h2>
+                <fieldset>
+                    <legend>Материал</legend>
+                    <label><input type="radio" name="material" value="paper" checked> Обои</label>
+                    <label><input type="radio" name="material" value="paint"> Краска</label>
+                </fieldset>
+                <div class="grid">
+                    <label>Длина комнаты, м<input required type="number" name="lengthRoom" min="0.001" step="0.001" value="5"></label>
+                    <label>Ширина комнаты, м<input required type="number" name="widthRoom" min="0.001" step="0.001" value="4"></label>
+                    <label>Высота стен, м<input required type="number" name="heightRoom" min="0.001" step="0.001" value="2.7"></label>
+                </div>
+                <fieldset class="grid" id="paper">
+                    <label>Длина рулона, м<input required type="number" name="rollLength" min="0.001" step="0.001" value="10"></label>
+                    <label>Ширина рулона, м<input required type="number" name="rollWidth" min="0.001" step="0.001" value="0.53"></label>
+                    <label>Цена рулона, ₽<input required type="number" name="rollPrice" min="0.001" step="0.001" value="950"></label>
+                </fieldset>
+                <fieldset class="grid" id="paint" hidden disabled>
+                    <label>Расход, л/м²<input required type="number" name="rate" min="0.001" step="0.001" value="0.15"></label>
+                    <label>Цена литра, ₽<input required type="number" name="literPrice" min="0.001" step="0.001" value="600"></label>
+                </fieldset>
+                <button>Рассчитать</button>
+            </form>
+            <form id="speed" hidden>
+                <h2>Штраф за превышение</h2>
+                <p>Ограничение на участке — 90 км/ч. Первый штраф по условию задания начинается с превышения на 20 км/ч.</p>
+                <label>Скорость автомобиля, км/ч<input required type="number" name="velocity" min="0" step="any" value="115"></label>
+                <button>Проверить скорость</button>
+            </form>
+            <form id="group" hidden>
+                <h2>Зачёт по подтягиваниям</h2>
+                <p>12–13 раз — тройка, 14–15 — четвёрка, от 16 — пятёрка. Для каждого студента случайно выбирается число от 0 до 25.</p>
+                <label>Количество студентов (1–1000)<input required type="number" name="count" min="1" step="1" max="1000" value="12"></label>
+                <button>Провести зачёт</button>
+            </form>
+            <form id="words" hidden>
+                <h2>Самое длинное слово</h2>
+                <p>Если длина совпадает, выбирается первое слово.</p>
+                <label>Предложение<textarea required rows="3" maxlength="5000">The Tower of London was built in the 15th century</textarea></label>
+                <button>Найти слово</button>
+            </form>
+            <form id="password" hidden autocomplete="off">
+                <h2>Проверка пароля</h2>
+                <p>От 6 до 12 символов. Нужны строчная и заглавная латинские буквы, цифра и спецсимвол, например ! или #.</p>
+                <label>Учебный пароль<input type="password" autocomplete="new-password" placeholder="Введите пример"></label>
+                <button>Проверить пароль</button>
+            </form>
+        </div>
+        <aside>
+            <small>РЕЗУЛЬТАТ <b>01 / 05</b></small>
+            <img src="img/roller.svg" alt="">
+            <output aria-live="polite"></output>
+            <details hidden><summary>Результаты студентов</summary><ol></ol></details>
+        </aside>
+    </article>
+</main>
+</body>
+</html>
